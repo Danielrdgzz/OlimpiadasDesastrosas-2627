@@ -1,36 +1,44 @@
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.Locale;
 
 public abstract class DeportesDeMotor extends Deporte {
 
-    protected double marca1;
-    protected double marca2;
-
-    public DeportesDeMotor(String nombre, double marca1, double marca2) {
+    public DeportesDeMotor(String nombre) {
         super(nombre);
-        this.marca1 = marca1;
-        this.marca2 = marca2;
     }
 
-    protected double registrarMarca(String pais) {
-        double valorAleatorio = ThreadLocalRandom.current().nextDouble(marca1, marca2);
+    protected double registrarMarca(String pais, int tiempoMinimo, int tiempoMaximo) {
+                                                                    //tiempoMinimo/tiempoMaximo = tiempo mínimo/máximo
+                                                                    // aleatorio (en segundos) que le toma al
+                                                                    // país recibido aleatoreamente completar cada prueba.
 
-        System.out.println(pais + "ha hecho una marca de " + valorAleatorio);
-        return valorAleatorio;
+        double marca = Double.parseDouble(String.format(Locale.US, "%.2f", ThreadLocalRandom.current().nextDouble(tiempoMinimo, tiempoMaximo)));
+
+        return marca;
     }
 
-    protected void anunciarResultado(String pais1, int puntos1, String pais2, int puntos2) {
-        System.out.println("\nRESULTADO: " + pais1 + " " + puntos1
-                + " - " + puntos2 + " " + pais2);
+    protected void mostrarMarcas(String pais1, String pais2, String unidad, double marca1, double marca2) {
+        System.out.println(pais1 + " ha hecho una marca de " + marca1 + " " + unidad + ".");
+        System.out.println(pais2 + " ha hecho una marca de " + marca2 + " " + unidad + ".");
+    }
 
-        if (puntos1 > puntos2) {
-            System.out.println("Ganador: " + pais1);
-        } else if (puntos2 > puntos1) {
-            System.out.println("Ganador: " + pais2);
-        } else {
+    protected void mostrarResultado(String pais1, String pais2, double marca1, double marca2, String unidad, boolean menorGana) {
+        System.out.println("\nRESULTADO: " + pais1 + " " + marca1 + " " + unidad + " - " + pais2 + " " + marca2 + " " + unidad);
+
+        if(menorGana){
+            if(marca1<marca2){
+                System.out.println("\nHa ganado " + pais1 + ".");
+            }else if (marca1 > marca2){
+                System.out.println("\nHa ganado " + pais2 + ".");
+            }else {
+                System.out.println("\nEMPATE");
+            }
+        }else if (marca1>marca2){
+            System.out.println("Ha ganado " + pais1 + ".");
+        }else if (marca1 < marca2){
+            System.out.println("Ha ganado " + pais2 + ".");
+        }else {
             System.out.println("Empate entre " + pais1 + " y " + pais2);
         }
     }
-}
-
-
 }
