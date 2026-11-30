@@ -17,6 +17,7 @@ public class Main {
         ArrayList<Deporte> deportes = new ArrayList<>();
         deportes.add(new TiroConArco());
         deportes.add(new TiroAlPlato());
+        deportes.add(new Rugby());
 
         // Cada nueva disciplina se añadira a esta lista.
         for (Deporte deporte : deportes) {
