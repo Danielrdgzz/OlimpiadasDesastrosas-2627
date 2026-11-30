@@ -13,7 +13,6 @@ public class Rugby extends DeporteDeBalon {
 
         presentarCompeticion(pais1, pais2);
         reiniciarMarcador();
-        mostrarMarcador(pais1, pais2);
 
         for(int turno = 1; turno <=8; turno++) {
 
